@@ -17,9 +17,16 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
+      - name: Verify XGBoost native library
+        run: |
+          python -c "import xgboost, pathlib; p=pathlib.Path(xgboost.__file__).parent/'lib'; print('XGBoost lib directory:', p); print('Native files:', list(p.glob('*'))); assert list(p.glob('*.dll')), 'XGBoost DLL missing from installed package'"
       - name: Build executable
         run: |
-          pyinstaller --noconfirm --clean --windowed --name PhishGuard --paths . --collect-submodules phishguard --hidden-import phishguard.model url.py
+          pyinstaller --noconfirm --clean --windowed --onedir --name PhishGuard --paths . --collect-all phishguard --collect-all xgboost --hidden-import phishguard.model url.py
+      - name: Verify packaged XGBoost DLL
+        run: |
+          Get-ChildItem -Path dist/PhishGuard -Recurse -Filter *.dll | Select-Object -ExpandProperty FullName
+          if (-not (Get-ChildItem -Path dist/PhishGuard -Recurse -Filter *.dll | Where-Object { $_.Name -match 'xgboost' })) { throw "XGBoost native DLL was not packaged" }
       - name: Upload executable folder
         uses: actions/upload-artifact@v4
         with:
