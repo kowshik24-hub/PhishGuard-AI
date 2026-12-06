@@ -6,7 +6,7 @@ if not exist .venv (
 call .venv\Scripts\activate
 python -m pip install --upgrade pip
 pip install -r requirements.txt
-pyinstaller --noconfirm --clean --windowed --name PhishGuard url.py
+pyinstaller --noconfirm --clean --windowed --name PhishGuard --paths . --collect-submodules phishguard --hidden-import phishguard.model url.py
 echo.
 echo Build complete. EXE: dist\PhishGuard\PhishGuard.exe
 pause
