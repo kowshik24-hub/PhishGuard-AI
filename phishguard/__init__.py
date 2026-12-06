@@ -1,1 +1,1 @@
-"""PhishGuard package."""\n
+"""PhishGuard package."""
