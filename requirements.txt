@@ -1,0 +1,1 @@
+pandas>=2.0\nscikit-learn>=1.3\nxgboost>=2.0\npyinstaller>=6.0\n
