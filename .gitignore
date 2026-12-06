@@ -1,0 +1,1 @@
+.venv/\n__pycache__/\n*.py[cod]\nbuild/\ndist/\n*.spec\n*.log\n.DS_Store\n
