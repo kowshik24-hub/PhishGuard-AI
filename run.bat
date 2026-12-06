@@ -1,0 +1,1 @@
+@echo off\ncd /d "%~dp0"\nif not exist .venv (\n  py -3 -m venv .venv\n)\ncall .venv\\Scripts\\activate\npython -m pip install --upgrade pip\npip install -r requirements.txt\npython url.py\npause\n
