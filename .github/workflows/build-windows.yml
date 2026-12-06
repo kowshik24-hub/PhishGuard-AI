@@ -1,0 +1,28 @@
+name: Build Windows executable
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Build executable
+        run: |
+          pyinstaller --noconfirm --clean --windowed --name PhishGuard --add-data "major.combined.csv;." url.py
+      - name: Upload executable folder
+        uses: actions/upload-artifact@v4
+        with:
+          name: PhishGuard-Windows
+          path: dist/PhishGuard/
+          if-no-files-found: error
