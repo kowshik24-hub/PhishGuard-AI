@@ -1,1 +1,12 @@
-@echo off\ncd /d "%~dp0"\ncall .venv\\Scripts\\activate\npip install -r requirements.txt\npyinstaller --noconfirm --clean --windowed --name PhishGuard --add-data "major.combined.csv;." url.py\necho.\necho Build complete. EXE: dist\\PhishGuard\\PhishGuard.exe\npause\n
+@echo off
+cd /d "%~dp0"
+if not exist .venv (
+  py -3 -m venv .venv
+)
+call .venv\Scripts\activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+pyinstaller --noconfirm --clean --windowed --name PhishGuard url.py
+echo.
+echo Build complete. EXE: dist\PhishGuard\PhishGuard.exe
+pause
