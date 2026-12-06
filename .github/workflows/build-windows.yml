@@ -19,7 +19,7 @@ jobs:
           pip install -r requirements.txt
       - name: Build executable
         run: |
-          pyinstaller --noconfirm --clean --windowed --name PhishGuard --add-data "major.combined.csv;." url.py
+          pyinstaller --noconfirm --clean --windowed --name PhishGuard url.py
       - name: Upload executable folder
         uses: actions/upload-artifact@v4
         with:
